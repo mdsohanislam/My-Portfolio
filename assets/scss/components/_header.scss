@@ -1,0 +1,118 @@
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .logo {
+    font-size: 2rem;
+    font-weight: 600;
+    
+    span {
+      color: var(--primary);
+    }
+  }
+
+  .nav-menu {
+    display: flex;
+    gap: 20px;
+
+    li a {
+      color: var(--text-gray);
+      font-weight: 500;
+      transition: var(--transition);
+      padding: 8px 16px;
+      
+      &:hover, &.active {
+        color: var(--text-white);
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-gray);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    .nav-menu {
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      
+      /* Smoth entry physics */
+      display: flex;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.3s;
+      z-index: 99;
+
+      &.active {
+        max-height: 600px;
+        opacity: 1;
+        visibility: visible;
+      }
+
+      li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255,255,255,0.03);
+        
+        a {
+          display: block;
+          width: 100%;
+          padding: 15px 20px;
+          text-align: center;
+          border-radius: 0;
+          font-size: 1.1rem;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--primary);
+            padding-left: 25px; /* Subtle shift effect */
+          }
+
+          &.active {
+            background: var(--primary);
+            color: #fff;
+          }
+        }
+      }
+    }
+    .mobile-toggle {
+      display: block;
+    }
+  }
+}

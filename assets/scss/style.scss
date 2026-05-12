@@ -1,0 +1,21 @@
+@import 'variables';
+@import 'global';
+
+// Components
+@import 'components/buttons';
+@import 'components/header';
+@import 'components/footer';
+@import 'components/breadcrumb';
+@import 'components/theme-switcher';
+
+// Pages
+@import 'pages/hero';
+@import 'pages/about';
+@import 'pages/services';
+@import 'pages/skills';
+@import 'pages/projects';
+@import 'pages/testimonials';
+@import 'pages/contact';
+@import 'pages/blog';
+@import 'pages/inner-extra';
+@import 'pages/single';

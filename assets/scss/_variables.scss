@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --primary: #0ea5e9;
+  --accent: #8b5cf6;
+  --bg-dark: #020617;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --text-white: #ffffff;
+  --text-gray: #9ca3af;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --font-main: 'Outfit', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --transition: all 0.3s ease;
+}

@@ -1,0 +1,105 @@
+.theme-switcher-wrapper {
+  position: fixed;
+  right: -250px;
+  top: 150px;
+  width: 250px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-right: none;
+  border-radius: 15px 0 0 15px;
+  padding: 25px;
+  box-shadow: -5px 0 30px rgba(0,0,0,0.4);
+  z-index: 9999;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.open {
+    right: 0;
+  }
+
+  .switcher-toggle {
+    position: absolute;
+    left: -45px;
+    top: 0;
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+    
+    i {
+      animation: spin 3s linear infinite;
+    }
+  }
+
+  h4 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+  }
+
+  .color-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+
+    .color-dot {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s;
+      
+      &:hover {
+        transform: scale(1.1);
+      }
+      &.active {
+        border-color: #fff;
+        transform: scale(1.1);
+        box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      }
+    }
+  }
+
+  .theme-mode-options {
+    display: flex;
+    gap: 10px;
+    
+    .mode-btn {
+      flex: 1;
+      padding: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+      
+      &:hover {
+        border-color: var(--primary);
+      }
+      &.active {
+        background: var(--primary);
+        border-color: var(--primary);
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
